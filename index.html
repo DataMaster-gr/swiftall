@@ -80,11 +80,11 @@ footer .brand img{height:96px;background:#fff;border-radius:16px;padding:6px 12p
 .head .lead{max-width:48ch}
 .svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .box{position:relative;background:var(--card);border-radius:22px;padding:30px 26px 26px;border:1px solid var(--line);transition:transform .25s,box-shadow .25s,border-color .25s,background .25s}
-.box:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 18px 36px rgba(11,79,174,.18);border-color:var(--blue2)}
+.box:is(:hover,.hv){transform:translateY(-8px) rotate(-.6deg);box-shadow:0 18px 36px rgba(11,79,174,.18);border-color:var(--blue2)}
 .box .lid{transition:height .25s,left .25s,right .25s}
-.box:hover .lid{height:16px;left:0;right:0;border-radius:22px 22px 0 0}
+.box:is(:hover,.hv) .lid{height:16px;left:0;right:0;border-radius:22px 22px 0 0}
 .box .ico{transition:transform .3s,background .25s,color .25s}
-.box:hover .ico{transform:scale(1.1) rotate(-8deg);background:var(--yel);color:#0b4fae}
+.box:is(:hover,.hv) .ico{transform:scale(1.1) rotate(-8deg);background:var(--yel);color:#0b4fae}
 @media(prefers-reduced-motion:reduce){.box,.box .lid,.box .ico{transition:none}}
 .box .lid{position:absolute;top:-1px;left:22px;right:22px;height:10px;border-radius:0 0 10px 10px;background:var(--yel)}
 .box:nth-child(3n+2) .lid{background:var(--org)}
@@ -97,9 +97,9 @@ footer .brand img{height:96px;background:#fff;border-radius:16px;padding:6px 12p
 .how .lead{color:#3d3410}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;position:relative}
 .step{background:#fff;border-radius:22px;padding:28px;box-shadow:0 6px 0 #d99a00;transition:transform .25s,box-shadow .25s}
-.step:hover{transform:translateY(-8px) rotate(.6deg);box-shadow:0 14px 0 #d99a00,0 22px 36px rgba(92,68,0,.25)}
+.step:is(:hover,.hv){transform:translateY(-8px) rotate(.6deg);box-shadow:0 14px 0 #d99a00,0 22px 36px rgba(92,68,0,.25)}
 .step .ico{transition:transform .3s,background .25s}
-.step:hover .ico{transform:scale(1.1) rotate(8deg);background:var(--blue)}
+.step:is(:hover,.hv) .ico{transform:scale(1.1) rotate(8deg);background:var(--blue)}
 @media(prefers-reduced-motion:reduce){.step,.step .ico{transition:none}}
 .step .ico{background:var(--org);color:#fff}
 .step p{color:#43506a;margin-top:8px}
@@ -131,9 +131,9 @@ footer .brand img{height:96px;background:#fff;border-radius:16px;padding:6px 12p
 .agrid>.zones{grid-template-rows:1fr auto;align-content:stretch}
 #zones{grid-auto-rows:1fr}
 .zone{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:rgba(255,255,255,.07);border-radius:18px;padding:18px 20px;border:1px solid rgba(255,255,255,.12);cursor:default;transition:transform .25s,background .25s,border-color .25s,box-shadow .25s}
-.zone:hover{transform:translateX(6px);background:rgba(255,255,255,.14);border-color:var(--zc,#ffc414);box-shadow:0 12px 28px rgba(0,0,0,.25)}
+.zone:is(:hover,.hv){transform:translateX(6px);background:rgba(255,255,255,.14);border-color:var(--zc,#ffc414);box-shadow:0 12px 28px rgba(0,0,0,.25)}
 .zone .dot{transition:transform .25s,box-shadow .25s}
-.zone:hover .dot{transform:scale(1.25);box-shadow:0 0 0 6px color-mix(in srgb,var(--zc,#ffc414) 30%,transparent)}
+.zone:is(:hover,.hv) .dot{transform:scale(1.25);box-shadow:0 0 0 6px color-mix(in srgb,var(--zc,#ffc414) 30%,transparent)}
 #mapsvg .pin{transition:opacity .25s}
 #mapsvg[data-hl] .pin{opacity:.25}
 #mapsvg[data-hl="0"] .pin[data-g="0"],#mapsvg[data-hl="1"] .pin[data-g="1"],#mapsvg[data-hl="2"] .pin[data-g="2"]{opacity:1}
@@ -151,9 +151,9 @@ footer .brand img{height:96px;background:#fff;border-radius:16px;padding:6px 12p
 .chan small{display:block;color:var(--soft);font-size:14px}
 .chan b{font-size:19px;white-space:nowrap}
 .chan{transition:transform .25s,box-shadow .25s,border-color .25s}
-.chan:hover{transform:translateX(6px);border-color:var(--blue2);box-shadow:0 12px 26px rgba(11,79,174,.16)}
+.chan:is(:hover,.hv){transform:translateX(6px);border-color:var(--blue2);box-shadow:0 12px 26px rgba(11,79,174,.16)}
 .chan .ico{transition:transform .3s,background .25s,color .25s}
-.chan:hover .ico{transform:scale(1.1) rotate(-8deg);background:var(--yel);color:#0b4fae}
+.chan:is(:hover,.hv) .ico{transform:scale(1.1) rotate(-8deg);background:var(--yel);color:#0b4fae}
 @media(prefers-reduced-motion:reduce){.chan,.chan .ico{transition:none}}
 form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,34px);display:grid;gap:16px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
@@ -201,6 +201,7 @@ dialog::backdrop{background:rgba(4,17,42,.6)}
 @media(max-height:500px) and (orientation:landscape){.cookie{max-width:none;padding:10px 14px;bottom:8px}.cookie p{font-size:13px;flex:1 1 300px}.cookie .btns{flex:0 0 auto}.cookie .btns .btn{min-height:40px;flex:none}}
 @media(min-width:1600px){.wrap{max-width:1360px}.nav{max-width:1440px}.disc{width:min(100%,580px)}}
 @media(prefers-reduced-motion:reduce){.streaks line,.mz{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
+@media(hover:none){.box:active,.step:active,.zone:active,.chan:active{transform:scale(.97)!important}}
 </style>
 </head>
 <body>
@@ -407,6 +408,11 @@ dialog::backdrop{background:rgba(4,17,42,.6)}
       ${pins}`;
   };
   const mro=new ResizeObserver(drawMap);mro.observe(ms);
+  if(matchMedia('(hover:none)').matches&&'IntersectionObserver' in window){
+    const hio=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target;el.classList.toggle('hv',e.isIntersecting);if(el.classList.contains('zone')){if(e.isIntersecting)ms.dataset.hl=el.dataset.z;else if(ms.dataset.hl===el.dataset.z)delete ms.dataset.hl}}),{rootMargin:'-49% 0px -49% 0px'});
+    const watch=()=>document.querySelectorAll('.box,.step,.zone,.chan').forEach(el=>hio.observe(el));
+    watch();
+  }
   document.querySelectorAll('.zone').forEach(z=>{z.addEventListener('mouseenter',()=>ms.dataset.hl=z.dataset.z);z.addEventListener('mouseleave',()=>{delete ms.dataset.hl})});
 
   const st=document.getElementById('streaks');
