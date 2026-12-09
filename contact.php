@@ -1,7 +1,7 @@
 <?php
-// Swift All - φόρμα επικοινωνίας. Ορίστε το email παραλήπτη πριν τη δημοσίευση.
-const TO = 'info@example.gr';          // email της επιχείρησης
-const FROM = 'no-reply@example.gr';    // διεύθυνση του ίδιου του domain
+// Swiftall - φόρμα επικοινωνίας.
+const TO = 'info@swiftall.gr';          // email της επιχείρησης
+const FROM = 'no-reply@swiftall.gr';    // διεύθυνση του ίδιου του domain
 
 header('Content-Type: application/json; charset=utf-8');
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); echo '{"ok":false}'; exit; }
