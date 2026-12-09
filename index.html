@@ -106,22 +106,14 @@ footer .brand img{height:96px;background:#fff;border-radius:16px;padding:6px 12p
 .step a{font-weight:800;white-space:nowrap}
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:stretch}
-.quote{position:relative;background:radial-gradient(circle at 86% 14%,rgba(255,217,94,.22) 0,transparent 34%),linear-gradient(170deg,#0b4fae 0%,#073b86 60%,#052a62 100%);color:#fff;border-radius:28px;padding:clamp(28px,4vw,44px);padding-bottom:calc(clamp(28px,4vw,44px) + 52px);overflow:hidden;display:flex;flex-direction:column;justify-content:center;isolation:isolate}
+.quote{position:relative;background:var(--blue);color:#fff;border-radius:28px;padding:clamp(28px,4vw,44px);overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 .quote p{font:700 clamp(22px,2.6vw,30px)/1.35 Comfortaa,sans-serif;position:relative}
 .quote small{display:block;margin-top:18px;color:var(--yel);font-weight:800;font-size:15px;position:relative}
-.quote .sky{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.85;animation:qtw 2.6s ease-in-out infinite}
-@keyframes qtw{50%{opacity:.15;transform:scale(.5)}}
-.moon{position:absolute;top:20px;right:24px;width:48px;height:48px;border-radius:50%;box-shadow:inset -13px 5px 0 0 #ffd95e;filter:drop-shadow(0 0 12px rgba(255,217,94,.7));animation:moon 7s ease-in-out infinite}
-@keyframes moon{0%,30%,70%,100%{opacity:1}45%,55%{opacity:.25;filter:none}}
-.road{position:absolute;left:0;right:0;bottom:26px;height:4px;background:repeating-linear-gradient(90deg,rgba(255,196,20,.85) 0 26px,transparent 26px 50px);animation:road .9s linear infinite}
-@keyframes road{to{background-position:-50px 0}}
-.rider{position:absolute;bottom:29px;left:-80px;width:58px;height:40px;color:var(--yel);animation:ride 7s linear infinite}
-.rider svg{width:100%;height:100%;display:block;animation:bump .35s ease-in-out infinite alternate}
-.rider::before{content:"";position:absolute;right:100%;top:12px;width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7));box-shadow:6px 9px 0 -0.5px rgba(255,255,255,.45)}
-@keyframes ride{from{left:-80px}to{left:calc(100% + 20px)}}
-@keyframes bump{to{transform:translateY(-2px)}}
-@media(prefers-reduced-motion:reduce){.sky i,.moon,.road,.rider,.rider svg{animation:none}.rider{left:auto;right:28px}}
+.quote svg{position:absolute;right:-30px;bottom:-40px;width:220px;opacity:.13}
+.quote p{background:linear-gradient(110deg,#fff 0 42%,#ffd95e 50%,#fff 58% 100%) 100% 0/260% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out infinite,qfloat 5s ease-in-out infinite}
+@keyframes shine{0%,35%{background-position:100% 0}75%,100%{background-position:0 0}}
+@keyframes qfloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-.6deg)}}
+@media(prefers-reduced-motion:reduce){.quote p{animation:none;color:#fff;background:none}}
 .about .txt p+p{margin-top:14px}
 .about .txt h2{margin-bottom:18px}
 .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
@@ -292,7 +284,7 @@ dialog::backdrop{background:rgba(4,17,42,.6)}
   <div class="wrap about">
     <div class="quote">
       <p>«Κι άμα σου λείψει ξαφνικά το φως απ' το φεγγάρι, πάρε τηλέφωνο ευθύς και στο 'χω πακετάρει!»</p>
-      <div class="sky" aria-hidden="true"><span class="moon"></span><i style="left:8%;top:14%"></i><i style="left:22%;top:8%;animation-delay:-.8s"></i><i style="left:40%;top:18%;animation-delay:-1.6s"></i><i style="left:58%;top:7%;animation-delay:-.4s"></i><i style="left:70%;top:30%;animation-delay:-2s"></i><i style="left:12%;top:62%;animation-delay:-1.2s"></i><i style="left:88%;top:52%;animation-delay:-.6s"></i><i style="left:50%;top:70%;animation-delay:-1.9s"></i><i style="left:30%;top:48%;animation-delay:-2.3s;width:2px;height:2px"></i><i style="left:78%;top:68%;animation-delay:-1s;width:2px;height:2px"></i><span class="road"></span><span class="rider"><svg viewBox="0 0 34 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="18" r="4"/><circle cx="27" cy="18" r="4"/><path d="M11 18h9l3-9h-4M23 9l-1.5-5h-3M3 11h8v5"/></g><rect x="3" y="3" width="9" height="7" rx="1.5" fill="currentColor"/></svg></span></div>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-scoot" color="#fff"/></svg>
     </div>
     <div class="txt">
       <h2>Ηρεμία για τον διαχειριστή, άνεση για τον επισκέπτη</h2>
