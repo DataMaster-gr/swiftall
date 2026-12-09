@@ -321,7 +321,7 @@ dialog::backdrop{background:rgba(4,17,42,.6)}
         <label for="f-topic">Θέμα<select id="f-topic" name="topic"><option>Θέλημα ή παραγγελία</option><option>Ανεφοδιασμός βίλας πριν την άφιξη</option><option>Συνεργασία με κατάλυμα ή κατάστημα</option><option>Κάτι άλλο</option></select></label>
       </div>
       <label for="f-msg">Μήνυμα<textarea id="f-msg" name="message" required placeholder="Τι χρειάζεσαι, πότε και πού να το φέρουμε (π.χ. βίλα στη Νάουσα, άφιξη Σάββατο)"></textarea></label>
-      <label class="chk" for="f-gdpr"><input id="f-gdpr" type="checkbox" required><span>Συμφωνώ με την <button type="button" class="linkb" data-policy>πολιτική απορρήτου</button> για την επεξεργασία των στοιχείων μου.</span></label>
+      <label class="chk" for="f-gdpr"><input id="f-gdpr" type="checkbox" required><span>Συμφωνώ με την <a class="linkb" href="privacy.html" target="_blank" rel="noopener">πολιτική απορρήτου</a> για την επεξεργασία των στοιχείων μου.</span></label>
       <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <div class="msg" id="fmsg" role="status"></div>
       <button class="btn b-blue" type="submit"><svg><use href="#i-chat"/></svg>Αποστολή μηνύματος</button>
@@ -334,7 +334,7 @@ dialog::backdrop{background:rgba(4,17,42,.6)}
   <div class="wrap">
     <div class="fgrid">
       <a class="brand" href="#top" aria-label="Swiftall, αρχή σελίδας"><img src="logo-h.webp" alt="Swiftall™" width="620" height="381"></a>
-      <nav><a href="#ypiresies">Υπηρεσίες</a><a href="#perioxes">Περιοχές</a><a href="https://tally.so/r/bZ7940" target="_blank" rel="noopener">Γίνε συνεργάτης</a><a href="#epikoinonia">Επικοινωνία</a><button class="linkb" data-policy>Πολιτική απορρήτου</button><button class="linkb" id="cookieset">Ρυθμίσεις cookies</button></nav>
+      <nav><a href="#ypiresies">Υπηρεσίες</a><a href="#perioxes">Περιοχές</a><a href="https://tally.so/r/bZ7940" target="_blank" rel="noopener">Γίνε συνεργάτης</a><a href="#epikoinonia">Επικοινωνία</a><a href="privacy.html">Πολιτική απορρήτου</a><button class="linkb" id="cookieset">Ρυθμίσεις cookies</button></nav>
       <a class="btn b-yel" href="tel:+306939318016" style="min-height:46px"><svg><use href="#i-phone"/></svg>693 931 8016</a>
     </div>
     <div class="copy"><span>© <span id="yr">2026</span> Swiftall™ · Μαργαρίτης Κωνσταντίνος · Πάρος &amp; Αντίπαρος</span><span>Σχεδιασμός &amp; ανάπτυξη: <a href="https://datamaster.gr" target="_blank" rel="noopener">Data Master</a></span></div>
@@ -344,31 +344,10 @@ dialog::backdrop{background:rgba(4,17,42,.6)}
 <div class="callbar" id="callbar" aria-hidden="true"><a class="btn b-yel" href="tel:+306939318016" tabindex="-1"><svg><use href="#i-phone"/></svg>Κάλεσε</a><a class="btn b-line" href="#epikoinonia" tabindex="-1"><svg><use href="#i-chat"/></svg>Μήνυμα</a></div>
 
 <div class="cookie" id="cookie" hidden role="dialog" aria-label="Cookies">
-  <p>Χρησιμοποιούμε cookies για να λειτουργεί σωστά η σελίδα και για να σου προσφέρουμε καλύτερη εμπειρία πλοήγησης. <button class="linkb" data-policy>Μάθε περισσότερα</button></p>
+  <p>Χρησιμοποιούμε cookies για να λειτουργεί σωστά η σελίδα και για να σου προσφέρουμε καλύτερη εμπειρία πλοήγησης. <a class="linkb" href="privacy.html">Μάθε περισσότερα</a></p>
   <div class="btns"><button class="btn b-line" id="ck-no">Μόνο απαραίτητα</button><button class="btn b-blue" id="ck-yes">Αποδοχή</button></div>
 </div>
 
-<dialog id="policy" aria-labelledby="pol-t">
-  <div class="dlg">
-    <button class="x" id="pol-x" aria-label="Κλείσιμο">×</button>
-    <h2 id="pol-t">Πολιτική απορρήτου</h2>
-    <p>Τελευταία ενημέρωση: Δεκέμβριος 2026</p>
-    <h3>Ποιος είναι υπεύθυνος</h3>
-    <p>Υπεύθυνος επεξεργασίας είναι η επιχείρηση «Swiftall™», Μαργαρίτης Κωνσταντίνος, Πάρος, τηλ. 693 931 8016. Για κάθε θέμα που αφορά τα προσωπικά σου δεδομένα μπορείς να επικοινωνήσεις μαζί μας στο ίδιο τηλέφωνο ή μέσω της φόρμας επικοινωνίας.</p>
-    <h3>Ποια δεδομένα συλλέγουμε</h3>
-    <ul><li>Όσα μας δίνεις στη φόρμα επικοινωνίας: ονοματεπώνυμο, τηλέφωνο, email (προαιρετικά) και το μήνυμά σου.</li><li>Όσα χρειάζονται για μια παράδοση: διεύθυνση, όνομα και τηλέφωνο παραλήπτη.</li><li>Τεχνικά στοιχεία που καταγράφει αυτόματα ο διακομιστής (π.χ. διεύθυνση IP) για λόγους ασφάλειας.</li></ul>
-    <h3>Γιατί τα χρησιμοποιούμε</h3>
-    <p>Μόνο για να απαντήσουμε στο μήνυμά σου, να εκτελέσουμε την παραγγελία ή την παράδοση που ζήτησες και να τηρήσουμε τις φορολογικές μας υποχρεώσεις. Νομική βάση είναι η εκτέλεση σύμβασης ή προσυμβατικών μέτρων (άρθρο 6 παρ. 1β ΓΚΠΔ), η συγκατάθεσή σου (6 παρ. 1α) και η συμμόρφωση με νομική υποχρέωση (6 παρ. 1γ).</p>
-    <h3>Πόσο καιρό τα κρατάμε</h3>
-    <p>Τα μηνύματα της φόρμας για έως 12 μήνες. Τα στοιχεία παραγγελιών όσο ορίζει η φορολογική νομοθεσία. Μετά διαγράφονται.</p>
-    <h3>Με ποιους τα μοιραζόμαστε</h3>
-    <p>Δεν πουλάμε και δεν δίνουμε τα δεδομένα σου σε τρίτους για διαφήμιση. Μπορεί να τα επεξεργάζονται για λογαριασμό μας ο πάροχος φιλοξενίας της ιστοσελίδας και του email, με τις κατάλληλες εγγυήσεις.</p>
-    <h3>Cookies</h3>
-    <p>Τα cookies είναι μικρά αρχεία που αποθηκεύονται στη συσκευή σου όταν επισκέπτεσαι μια ιστοσελίδα. Τα χρησιμοποιούμε πρώτα απ' όλα για να λειτουργεί σωστά η σελίδα (για παράδειγμα, για να θυμάται την επιλογή σου στο μήνυμα cookies) και για να σου προσφέρουμε καλύτερη και πιο γρήγορη εμπειρία πλοήγησης. Δεν χρησιμοποιούμε cookies για διαφήμιση και δεν πουλάμε πληροφορίες σε τρίτους. Αν στο μέλλον προστεθούν άλλου είδους cookies, θα ενημερώσουμε αυτή την πολιτική. Μπορείς να αλλάξεις την επιλογή σου οποιαδήποτε στιγμή από τις «Ρυθμίσεις cookies» στο κάτω μέρος της σελίδας ή να διαγράψεις τα cookies από τις ρυθμίσεις του browser σου.</p>
-    <h3>Τα δικαιώματά σου</h3>
-    <p>Έχεις δικαίωμα πρόσβασης, διόρθωσης, διαγραφής, περιορισμού, φορητότητας και εναντίωσης, καθώς και ανάκλησης της συγκατάθεσής σου. Αν θεωρείς ότι παραβιάζονται τα δικαιώματά σου, μπορείς να απευθυνθείς στην Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (www.dpa.gr).</p>
-  </div>
-</dialog>
 
 <script>
 {
@@ -424,11 +403,6 @@ dialog::backdrop{background:rgba(4,17,42,.6)}
   const menu=document.getElementById('menu'),links=document.getElementById('links');
   menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
   links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
-
-  const dlg=document.getElementById('policy');
-  document.querySelectorAll('[data-policy]').forEach(b=>b.addEventListener('click',()=>{try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}));
-  document.getElementById('pol-x').addEventListener('click',()=>dlg.close());
-  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
   const ck=document.getElementById('cookie');const KEY='swiftall-cookies';
   let choice=null;try{choice=localStorage.getItem(KEY)}catch(e){}
