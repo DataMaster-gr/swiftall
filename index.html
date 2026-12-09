@@ -126,7 +126,14 @@ footer .brand img{height:96px;background:#fff;border-radius:16px;padding:6px 12p
 .zones{display:grid;gap:14px;align-content:start}
 .agrid>.zones{grid-template-rows:1fr auto;align-content:stretch}
 #zones{grid-auto-rows:1fr}
-.zone{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:rgba(255,255,255,.07);border-radius:18px;padding:18px 20px;border:1px solid rgba(255,255,255,.12)}
+.zone{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:rgba(255,255,255,.07);border-radius:18px;padding:18px 20px;border:1px solid rgba(255,255,255,.12);cursor:default;transition:transform .25s,background .25s,border-color .25s,box-shadow .25s}
+.zone:hover{transform:translateX(6px);background:rgba(255,255,255,.14);border-color:var(--zc,#ffc414);box-shadow:0 12px 28px rgba(0,0,0,.25)}
+.zone .dot{transition:transform .25s,box-shadow .25s}
+.zone:hover .dot{transform:scale(1.25);box-shadow:0 0 0 6px color-mix(in srgb,var(--zc,#ffc414) 30%,transparent)}
+#mapsvg .pin{transition:opacity .25s}
+#mapsvg[data-hl] .pin{opacity:.25}
+#mapsvg[data-hl="0"] .pin[data-g="0"],#mapsvg[data-hl="1"] .pin[data-g="1"],#mapsvg[data-hl="2"] .pin[data-g="2"]{opacity:1}
+@media(prefers-reduced-motion:reduce){.zone,.zone .dot,#mapsvg .pin{transition:none}}
 .dot{width:20px;height:20px;border-radius:50%}
 .zone b{display:block;font-size:18px}
 .zone span{color:#c9dbff;font-size:15px}
@@ -368,9 +375,9 @@ dialog::backdrop{background:rgba(4,17,42,.6)}
     {n:'Πάρος · χωριά & παραλίες',d:'Λεύκες, Μάρπησσα, Πίσω Λιβάδι, Δρυός, Αλυκή, Πούντα',c:'#ff7a1a'},
     {n:'Αντίπαρος',d:'Χώρα, λιμάνι, Άγιος Γεώργιος, παραλίες',c:'#4d8dff'}
   ];
-  document.getElementById('zones').innerHTML=zones.map(z=>`<div class="zone"><span class="dot" style="background:${z.c}"></span><span><b>${z.n}</b><span>${z.d}</span></span></div>`).join('');
+  document.getElementById('zones').innerHTML=zones.map((z,i)=>`<div class="zone" data-z="${i}" style="--zc:${z.c}"><span class="dot" style="background:${z.c}"></span><span><b>${z.n}</b><span>${z.d}</span></span></div>`).join('');
 
-  const places=[['Παροικιά',34,44,0,1],['Νάουσα',58,16,0,1],['Λεύκες',56,52,0,1],['Μάρπησσα',80,58,1,1],['Δρυός',72,82,1,1],['Αλυκή',43,84,1,1],['Πούντα',27,73,1,1],['Αντίπαρος',14,58,2,2]];
+  const places=[['Παροικιά',34,44,0,1],['Νάουσα',58,16,0,1],['Λεύκες',56,52,1,1],['Μάρπησσα',80,58,1,1],['Δρυός',72,82,1,1],['Αλυκή',43,84,1,1],['Πούντα',27,73,1,1],['Αντίπαρος',14,58,2,2]];
   const ms=document.getElementById('mapsvg');
   const drawMap=()=>{
     const W=ms.clientWidth,H=ms.clientHeight;if(!W||!H)return;
@@ -383,7 +390,7 @@ dialog::backdrop{background:rgba(4,17,42,.6)}
     let waves='';let sd=5;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
     for(let i=0;i<26;i++){const [x,y]=[rnd()*W,rnd()*H];waves+=`<path d="M${x} ${y}q6 -5 12 0t12 0" fill="none" stroke="#2f6fc4" stroke-width="2" opacity=".5"/>`;}
     const small=W<520;
-    const pins=places.map(p=>{const [x,y]=P(p[1],p[2]);const left=p[4]===0,below=p[4]===2;const fs=W<360?11:small?12:14;return `<g><circle cx="${x}" cy="${y}" r="${small?6:7}" fill="${cols[p[3]]}" stroke="#fff" stroke-width="2.5"/><text x="${below?x:x+(left?-11:11)}" y="${below?y-14:y+5}" text-anchor="${below?'middle':left?'end':'start'}" fill="#0c1d36" font-size="${fs}" font-weight="800" style="paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round">${p[0]}</text></g>`}).join('');
+    const pins=places.map(p=>{const [x,y]=P(p[1],p[2]);const left=p[4]===0,below=p[4]===2;const fs=W<360?11:small?12:14;return `<g class="pin" data-g="${p[3]}"><circle cx="${x}" cy="${y}" r="${small?6:7}" fill="${cols[p[3]]}" stroke="#fff" stroke-width="2.5"/><text x="${below?x:x+(left?-11:11)}" y="${below?y-14:y+5}" text-anchor="${below?'middle':left?'end':'start'}" fill="#0c1d36" font-size="${fs}" font-weight="800" style="paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round">${p[0]}</text></g>`}).join('');
     ms.innerHTML=`<rect width="${W}" height="${H}" fill="#0b3f86"/>${waves}
       <path d="${path(paros)}" fill="#0a2f63" transform="translate(4 6)" opacity=".6"/><path d="${path(anti)}" fill="#0a2f63" transform="translate(4 6)" opacity=".6"/>
       <path d="${path(paros)}" fill="#f6e7b8" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
@@ -392,6 +399,7 @@ dialog::backdrop{background:rgba(4,17,42,.6)}
       ${pins}`;
   };
   const mro=new ResizeObserver(drawMap);mro.observe(ms);
+  document.querySelectorAll('.zone').forEach(z=>{z.addEventListener('mouseenter',()=>ms.dataset.hl=z.dataset.z);z.addEventListener('mouseleave',()=>{delete ms.dataset.hl})});
 
   const st=document.getElementById('streaks');
   const drawStreaks=()=>{
